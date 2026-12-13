@@ -1,0 +1,18 @@
+Build a polished, responsive English-language web frontend for a BCA project named “EduPredict – AI Student Performance Prediction System”.
+
+IMPORTANT: The Python backend already exists separately. Do not replace the ML model with frontend calculations, random numbers, or hardcoded predictions. Create the UI and connect it to the backend API using a single configurable BACKEND_URL constant.
+
+Design:
+- Professional academic analytics dashboard, clean light theme, navy/indigo accents, accessible contrast, responsive on mobile.
+- Sidebar or mobile navigation: Dashboard, Predict Performance, Student Records, About Model.
+- Dashboard overview cards: total predictions, average predicted marks, high/moderate/needs-improvement counts (calculate from fetched records).
+- Prediction form fields: student name, attendance percentage (0–100), daily study hours (0–16), previous marks (0–100), assignment score (0–100), sleep hours (0–16).
+- Validate all fields and show clear inline errors.
+- Submit to POST `${BACKEND_URL}/predict` with JSON keys: student_name, attendance, study_hours, previous_marks, assignment_score, sleep_hours.
+- Display returned predicted_marks, performance_category, recommendations and disclaimer from the API. Do not invent the result.
+- Student Records page fetches GET `${BACKEND_URL}/students` and shows student name, predicted marks, category, date.
+- About Model page fetches GET `${BACKEND_URL}/model-info` and explains RandomForestRegressor and the returned evaluation metrics. Clearly disclose that the starter model uses synthetic demonstration data and is not validated for real student outcomes.
+- Include loading states, empty states, API error messages, refresh button, and a small footer saying “Educational project prototype”.
+- Use a chart library only for visualizing actual records returned by the backend.
+- Keep all UI text in English.
+- Make the app usable on mobile screens.
